@@ -1,0 +1,8 @@
+{
+  "name": "جغد | یه جغد استخدام کن",
+  "description": "اپلیکیشن هوشمند مدیریت مخارج و بودجه ماهانه شخصی و گروهی با کاراکتر جغد — ثبت خودکار پیامک‌های بانکی، دسته‌بندی بودجه، گزارش ماهانه و یادآور قبوض.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

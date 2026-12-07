@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazir";
+  src:
+    url("/fonts/vazir/Vazir-Thin.woff2") format("woff2"),
+    url("/fonts/vazir/Vazir-Thin.woff") format("woff"),
+    url("/fonts/vazir/Vazir-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src:
+    url("/fonts/vazir/Vazir-Light.woff2") format("woff2"),
+    url("/fonts/vazir/Vazir-Light.woff") format("woff"),
+    url("/fonts/vazir/Vazir-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src:
+    url("/fonts/vazir/Vazir.woff2") format("woff2"),
+    url("/fonts/vazir/Vazir.woff") format("woff"),
+    url("/fonts/vazir/Vazir.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src:
+    url("/fonts/vazir/Vazir-Medium.woff2") format("woff2"),
+    url("/fonts/vazir/Vazir-Medium.woff") format("woff"),
+    url("/fonts/vazir/Vazir-Medium.ttf") format("truetype");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazir";
+  src:
+    url("/fonts/vazir/Vazir-Bold.woff2") format("woff2"),
+    url("/fonts/vazir/Vazir-Bold.woff") format("woff"),
+    url("/fonts/vazir/Vazir-Bold.ttf") format("truetype");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Vazir", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #0f1a33;
+  --bg-surface: #132046;
+  --bg-card: #16244a;
+  --bg-elevated: #1e2f5a;
+  --border-subtle: #1e2c52;
+  --border-card: #26386a;
+  --border-feature: #2c3d70;
+  --accent-lavender: #b9a9ff;
+  --accent-lavender-hover: #d3c8ff;
+  --accent-primary: #5b3fd6;
+  --accent-primary-hover: #6a50e0;
+  --accent-primary-active: #4b2fc9;
+  --text-body: #aeb6cf;
+  --text-soft: #c3cbe3;
+  --text-muted: #8d96b5;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-block: 20px;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-body);
+  margin: 0;
+  font-family: "Vazir", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-lavender);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+/* Section rhythm matching reference landing page */
+.landing-section {
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(32px, 4.2vw, 60px) 20px;
+}
+
+main > .landing-section {
+  min-height: 100svh;
+}
+
+main > .landing-section.section-about {
+  min-height: min(65svh, 30rem);
+  padding-block-start: clamp(28px, 3.6vw, 50px);
+}
+
+main > .landing-section.section-interview,
+main > .landing-section.section-download,
+main > .landing-section.section-final {
+  min-height: min(72svh, 36rem);
+}
+
+/* Hero Spotlight Stage */
+.hero-stage {
+  --stage-ratio: 16 / 10;
+  --stage-spread: 1;
+  --stage-owl-size: 46%;
+  --stage-beam: 46%;
+  --stage-fade: 14%;
+  width: min(100%, 76vw);
+  max-width: 550px;
+  aspect-ratio: var(--stage-ratio);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--stage-fade),
+    #000 calc(100% - var(--stage-fade)),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--stage-fade),
+    #000 calc(100% - var(--stage-fade)),
+    transparent
+  );
+  direction: ltr;
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-platform {
+  background: linear-gradient(rgb(44, 61, 116), rgb(27, 42, 78) 70%);
+  border-radius: 50%;
+  height: 24%;
+  position: absolute;
+  bottom: 6%;
+  left: 8%;
+  right: 8%;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.14),
+    0 18px 30px rgba(0, 0, 0, 0.42);
+}
+
+.stage-rig {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--stage-beam);
+  margin-left: calc(var(--stage-beam) / -2);
+  z-index: 4;
+  pointer-events: none;
+  animation: stageHunt 28s cubic-bezier(0.6, 0, 0.3, 1) infinite both;
+  position: absolute;
+}
+
+.stage-beam {
+  clip-path: polygon(43% 0, 57% 0, 94% 100%, 6% 100%);
+  filter: blur(4px);
+  background: linear-gradient(
+    rgba(255, 240, 205, 0.48),
+    rgba(255, 240, 205, 0.12) 78%,
+    rgba(255, 240, 205, 0)
+  );
+  height: 92%;
+  position: absolute;
+  top: -6%;
+  left: 0;
+  right: 0;
+  mix-blend-mode: screen;
+}
+
+.stage-pool {
+  filter: blur(2px);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 236, 190, 0.62),
+    rgba(255, 236, 190, 0)
+  );
+  border-radius: 50%;
+  height: 12%;
+  position: absolute;
+  bottom: 13%;
+  left: 10%;
+  right: 10%;
+  mix-blend-mode: screen;
+}
+
+.stage-character {
+  left: calc(50% + var(--stage-x, 0%) * var(--stage-spread));
+  height: var(--stage-owl-size);
+  aspect-ratio: 1 / 1;
+  z-index: 3;
+  position: absolute;
+  bottom: 20%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+
+.stage-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  animation: stagePop 28s ease-in-out var(--stage-delay, 0s) infinite both;
+  mask-image: radial-gradient(ellipse 41% 46% at 50% 48%, #000 60%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 41% 46% at 50% 48%, #000 60%, transparent 94%);
+}
+
+/* Soft radial vignette blending for dark-navy 3D illustrations */
+.owl-art-blend {
+  mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 72%, transparent 99%);
+  -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 72%, transparent 99%);
+}
+
+.handshake-blend {
+  mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 66%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 46% at 50% 50%, #000 66%, transparent 98%);
+}
+
+/* Hero Typography & Animated Underline */
+.hero-title-anim {
+  animation: hRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal both;
+}
+
+.hero-sub-anim {
+  animation: hRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s 1 normal both;
+}
+
+.hero-underline-path {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220px;
+  animation: hDraw 0.9s ease-out 0.7s 1 normal forwards;
+}
+
+/* Feature Card Surface */
+.feature-card {
+  background: radial-gradient(at center top, #202d58, rgba(0, 0, 0, 0) 72%), #132046;
+  border: 1px solid #2c3d70;
+  border-radius: clamp(20px, 3vw, 30px);
+}
+
+.owl-sway {
+  transform-origin: 50% 85%;
+  animation: mSway 4.8s ease-in-out infinite;
+}
+
+.owl-bob {
+  animation: v3Bob 5.6s ease-in-out infinite;
+}
+
+.owl-float-soft {
+  animation: owlFloatSoft 4.2s ease-in-out infinite;
+}
+
+/* Native Dialog Backdrop */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.joghd-dialog {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  color: #c3cbe3;
+  background: #16244a;
+  border: 1px solid #26386a;
+  border-radius: 26px;
+  width: min(520px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  font-size: 17px;
+  line-height: 1.9;
+  overflow-y: auto;
+}
+
+dialog.joghd-dialog::backdrop {
+  background: rgba(15, 26, 51, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+dialog.joghd-dialog li::marker {
+  color: #b9a9ff;
+  font-weight: 800;
+}
+
+/* Scroll reveal animations */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal].is-revealed {
+    animation: landingEnter var(--enter-duration, 0.48s) cubic-bezier(0.22, 0.78, 0.2, 1)
+      var(--enter-delay, 0s) backwards;
+  }
+
+  .final-banner.is-revealed .final-glow {
+    animation: landingGlow 0.85s ease-out 0s 1 normal backwards;
+  }
+}
+
+/* Responsive overrides matching reference */
+@media (max-width: 640px) {
+  .hero-stage {
+    --stage-ratio: 1 / 1.05;
+    --stage-spread: 0.55;
+    --stage-owl-size: 52%;
+    --stage-beam: 62%;
+    --stage-fade: 4%;
+    width: min(100%, 80vw, 290px);
+  }
+
+  .landing-section {
+    padding-block: 26px;
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+@keyframes stageHunt {
+  0%,
+  90%,
+  100% {
+    left: calc(50% + 0% * var(--stage-spread));
+  }
+  5%,
+  20% {
+    left: calc(50% + 0% * var(--stage-spread));
+  }
+  28%,
+  44% {
+    left: calc(50% + -18% * var(--stage-spread));
+  }
+  52%,
+  68% {
+    left: calc(50% + 18% * var(--stage-spread));
+  }
+  75%,
+  88% {
+    left: calc(50% + -10% * var(--stage-spread));
+  }
+}
+
+@keyframes stagePop {
+  0%,
+  2% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  5%,
+  21% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+@keyframes hRise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hDraw {
+  0% {
+    stroke-dashoffset: 220px;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes v3Bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes mSway {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-6px);
+  }
+}
+
+@keyframes owlFloatSoft {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes landingEnter {
+  0% {
+    opacity: 0.45;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes landingGlow {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-50%) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .hero-underline-path {
+    stroke-dashoffset: 0;
+  }
+
+  .stage-character-primary img {
+    opacity: 1;
+  }
+}
